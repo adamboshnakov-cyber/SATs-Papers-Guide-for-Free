@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SATs Papers Guide (2025–2020)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+    }
+    .year {
+      background: white;
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .papers a {
+      display: inline-block;
+      margin: 5px;
+      padding: 6px 10px;
+      background: #e3eaff;
+      border-radius: 5px;
+      text-decoration: none;
+      color: #003399;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>KS2 SATs Papers (2025–2020)</h1>
+
+<div id="container"></div>
+
+<script>
+  const startYear = 2025;
+  const endYear = 2020;
+
+  const subjects = {
+    maths: ["Paper 1", "Paper 2", "Paper 3"],
+    reading: ["Reading Test"],
+    gps: ["Paper 1", "Paper 2"]
+  };
+
+  const container = document.getElementById("container");
+
+  for (let year = startYear; year >= endYear; year--) {
+    const div = document.createElement("div");
+    div.className = "year";
+    div.innerHTML = `<h2>${year}</h2>`;
+
+    for (const subject in subjects) {
+      const subjectDiv = document.createElement("div");
+      subjectDiv.innerHTML = `<h3>${subject.toUpperCase()}</h3>`;
+      const papersDiv = document.createElement("div");
+      papersDiv.className = "papers";
+
+      subjects[subject].forEach((paper, index) => {
+        const link = document.createElement("a");
+        link.href = \`/papers/${year}/${subject}-${index + 1}.pdf\`;
+        link.textContent = paper;
+        link.target = "_blank";
+        papersDiv.appendChild(link);
+      });
+
+      subjectDiv.appendChild(papersDiv);
+      div.appendChild(subjectDiv);
+    }
+
+    container.appendChild(div);
+  }
+</script>
+
+</body>
+</html>
